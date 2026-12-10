@@ -219,7 +219,8 @@
 .rcd-lang{display:inline-flex;align-items:center;gap:5px;margin-right:6px;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--rc-tx-2)}
 .rcd-tb{display:flex;align-items:center;justify-content:center;width:30px;height:30px}
 
-.rcd-body{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;margin:10px;padding:8px;
+.rcd-body{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:8px;margin:10px;padding:8px;
+  container-type:inline-size;
   background:var(--rc-group);border:1px solid var(--rc-btn-line);border-radius:8px}
 .rcd-panel{flex:1;min-height:0;display:flex;flex-direction:column;background:var(--rc-panel);border:1px solid #363744;border-radius:7px;overflow:hidden}
 .rcd-hd{flex:none;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 8px;background:var(--rc-hd)}
@@ -276,13 +277,23 @@
 .rcd-ln:hover .rcd-star,.rcd-ln.is-sel .rcd-star,.rcd-ln:focus-within .rcd-star{display:block}
 .rcd-ln:hover .rcd-pre,.rcd-ln.is-sel .rcd-pre,.rcd-ln:focus-within .rcd-pre{display:flex}
 
-.rcd-bar{flex:none;display:flex;justify-content:space-between;align-items:center;gap:6px}
-.rcd-bar-r{display:flex;gap:4px}
-.rcd-btn{display:inline-flex;align-items:center;gap:5px;padding:4px 6px;border:1px solid var(--rc-btn-line);border-radius:5px;
-  font-size:12px;line-height:16px;font-weight:500;white-space:nowrap;background:var(--rc-ctl);color:var(--rc-tx)}
+.rcd-bar{flex:none;display:flex;justify-content:space-between;align-items:center;gap:4px;min-width:0}
+.rcd-bar-r{flex:none;display:flex;gap:4px}
+.rcd-btn{flex:none;display:inline-flex;align-items:center;gap:3px;padding:4px;border:1px solid var(--rc-btn-line);border-radius:5px;
+  font-size:11px;line-height:16px;font-weight:500;white-space:nowrap;background:var(--rc-ctl);color:var(--rc-tx)}
 button.rcd-btn:hover{background:var(--rc-hover)}
+.rcd-bar button:focus-visible{outline-offset:-2px}
 .rcd-btn.is-inert{cursor:default}
 .rcd-bar > .rcd-btn.is-inert{border-color:var(--rc-ctl-hot)}
+@container (max-width:425px){
+  .rcd-bar .rcd-btn svg{display:none}
+}
+@container (max-width:365px){
+  .rcd-bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .rcd-bar-r{display:contents}
+  .rcd-bar .rcd-btn{justify-content:center;min-height:30px;gap:0;font-size:0}
+  .rcd-bar .rcd-btn svg{display:block;width:16px;height:16px}
+}
 
 /* ============================================================
    D — METRIC CARDS  (the one place a stat gets a soft container)
@@ -568,13 +579,12 @@ body.is-booting{overflow:hidden}
 }
 @media (max-width:820px){
   .sect-fig{font-size:clamp(3.4rem,9vw,5.5rem)}
-  /* the app window at phone width: one line per control, decorative buttons go */
-  .rcd-btn.is-inert,.rcd-tb:not(:last-child){display:none}
+  /* simplify the title bar on phones */
+  .rcd-tb:not(:last-child){display:none}
   .rcd-wm i,.rcd-count{display:none}
   .rcd-wm span{letter-spacing:.2em}
   .rcd-body{margin:6px;padding:6px}
   .rcd-title,.rcd-new{white-space:nowrap}
-  .rcd-bar{justify-content:flex-end}
   .rcd-chips{overflow-x:auto;scrollbar-width:none}
   .rcd-fchip{white-space:nowrap}
   .qgrid{grid-template-columns:1fr}
@@ -702,10 +712,3 @@ body.is-booting{overflow:hidden}
 #features,#features ~ .sect,body:has(#features) .ftr{background:var(--bg-workspace)}
 body:has(#features){background:var(--bg-workspace)}
 #features ~ .sect .sect-hd,#features .sect-hd{background:var(--bg-app)}
-
-/* Race Control demo: keep footer controls inside the window. */
-.rcd-body{min-width:0}
-.rcd-bar{min-width:0;max-width:100%;flex-wrap:wrap;gap:4px}
-.rcd-bar-r{min-width:0;max-width:100%;flex-wrap:wrap;justify-content:flex-end;gap:4px}
-.rcd-bar .rcd-btn{max-width:100%;box-sizing:border-box;padding:4px 5px;gap:4px;white-space:normal;overflow-wrap:anywhere}
-.rcd-bar .rcd-btn svg{flex-shrink:0}
