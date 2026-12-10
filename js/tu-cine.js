@@ -149,7 +149,9 @@ let act = -1;
 const render = p => {
   /* --- act 0: the slogan clears the frame ------------------------------- */
   const so = seg(p, T.sloganOut[0], T.sloganOut[1], inOut);
-  slogan.style.transform = 'translate3d(0,' + (-46 * so).toFixed(1) + 'px,0) scale(' +
+  /* Keep the actions below the hood lettering as the title card fades. */
+  const sloganLift = Math.min(46, .06 * vh / zoom);
+  slogan.style.transform = 'translate3d(0,' + (-sloganLift * so).toFixed(1) + 'px,0) scale(' +
     (1 + .07 * so).toFixed(4) + ')';
   layer(slogan, 1 - so);
   if (bg) bg.style.opacity = (1 - .74 * so).toFixed(3);
