@@ -1,0 +1,13 @@
+(() => {
+'use strict';
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+const items=[...document.querySelectorAll('.tu-smoke')].map(c=>({c,ctx:c.getContext('2d',{alpha:!!c.closest('.cine-bg')}),hero:!!c.closest('.cine-bg')})).filter(o=>o.ctx);
+function hash(x,y){let n=Math.imul(x,374761393)+Math.imul(y,668265263);n=Math.imul(n^(n>>>13),1274126177);return ((n^(n>>>16))>>>0)/4294967295;}
+function noise(x,y){let a=Math.floor(x),b=Math.floor(y),u=x-a,v=y-b;u=u*u*(3-2*u);v=v*v*(3-2*v);return (hash(a,b)*(1-u)+hash(a+1,b)*u)*(1-v)+(hash(a,b+1)*(1-u)+hash(a+1,b+1)*u)*v;}
+function texture(seed,dense=false){const c=document.createElement('canvas');c.width=256;c.height=128;const ctx=c.getContext('2d'),im=ctx.createImageData(256,128);for(let y=0;y<128;y++)for(let x=0;x<256;x++){let u=x/255,v=y/127,n=.58*noise(u*7+seed,v*4)+.28*noise(u*15,v*9+seed)+.14*noise(u*31+seed,v*18);let edge=Math.sin(Math.PI*u)*Math.sin(Math.PI*v);let i=(y*256+x)*4;im.data[i]=112;im.data[i+1]=130;im.data[i+2]=151;im.data[i+3]=Math.max(0,n-.24)*(dense?(seed===3?245:seed===19?240:225):190)*edge;}ctx.putImageData(im,0,0);return c;}
+const tex=[texture(3),texture(19),texture(41)];
+const heroTex=[texture(3,true),texture(19,true),texture(41,true)];
+let timer=0, start=performance.now();
+function draw(){timer=0;if(document.hidden)return;let t=(performance.now()-start)/1000;for(const {c,ctx,hero} of items){const r=c.getBoundingClientRect();if(!r.width||!r.height||r.bottom<=0||r.top>=innerHeight)continue;const w=Math.min(480,Math.ceil(r.width)),h=Math.max(1,Math.min(320,Math.round(w*r.height/r.width)));if(c.width!==w||c.height!==h){c.width=w;c.height=h;}ctx.clearRect(0,0,w,h);if(!hero){ctx.fillStyle='#222834';ctx.fillRect(0,0,w,h);}ctx.globalAlpha=hero?1:.35;ctx.drawImage((hero?heroTex:tex)[0],-w*.24+Math.sin(t*(hero?.21:.12))*w*.16,h*.43,w*1.25,h*.66);ctx.globalAlpha=hero?1:.28;ctx.drawImage((hero?heroTex:tex)[1],w*.15+Math.cos(t*(hero?.16:.09))*w*.16,h*.34,w*1.15,h*.72);ctx.globalAlpha=hero?.62:.22;ctx.drawImage((hero?heroTex:tex)[2],-w*.12+Math.sin(t*(hero?.12:.07))*w*.1,h*.06,w*1.25,h*.82);ctx.globalAlpha=1;}if(!motion.matches&&items.some(({c})=>{const r=c.getBoundingClientRect();return r.width&&r.height&&r.bottom>0&&r.top<innerHeight;}))timer=setTimeout(draw,1000/20);}
+function wake(){if(!timer&&!document.hidden)draw();}document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(timer);timer=0;}else wake();});addEventListener('scroll',wake,{passive:true});addEventListener('resize',wake,{passive:true});motion.addEventListener('change',()=>{clearTimeout(timer);timer=0;wake();});wake();
+})();

@@ -445,7 +445,7 @@ body.is-booting{overflow:hidden}
 .boot-track use{fill:none;stroke:rgba(150,190,250,.16);stroke-width:1.25;stroke-linejoin:round;stroke-linecap:round}
 .boot-track use.t-hot{stroke:rgba(255,0,102,.55);stroke-width:1.6;stroke-dasharray:120 1560}
 .boot-vignette{position:absolute;inset:0;pointer-events:none;z-index:0;
-  background:radial-gradient(60% 55% at 50% 46%, transparent 0%, rgba(2,16,44,.55) 78%, var(--bg) 100%)}
+  background:radial-gradient(60% 55% at 50% 46%, transparent 0%, rgba(34,40,52,.55) 78%, var(--bg) 100%)}
 
 .boot-center{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;
   align-items:center;justify-content:center;gap:16px;text-align:center;padding:0 24px}
@@ -481,7 +481,7 @@ body.is-booting{overflow:hidden}
    js/tu-home.js hides it the moment #topBar takes over. */
 .hero-lang{
   position:fixed;top:22px;right:22px;z-index:201;margin:0;
-  background:rgba(4,15,35,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  background:rgba(34,40,52,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
   transition:opacity var(--d-3) var(--e-state);
 }
 .hero-lang.is-hidden{opacity:0;pointer-events:none}
@@ -496,7 +496,7 @@ body.is-booting{overflow:hidden}
   position:fixed;top:22px;left:22px;z-index:201;margin:0;
   display:flex;align-items:center;gap:14px;
   padding:9px 16px;border-radius:var(--r-pill);
-  background:rgba(4,15,35,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  background:rgba(34,40,52,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
   transition:opacity var(--d-3) var(--e-state);
 }
 .hero-quicknav a{
@@ -636,7 +636,7 @@ body.is-booting{overflow:hidden}
   filter:blur(14px) brightness(.5) saturate(.9);transform:scale(1.04);
   transition:opacity var(--d-3) var(--e-state)}
 .wg-shot::after{content:'';position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(70% 70% at 50% 50%,transparent 40%,rgba(2,11,28,.55))}
+  background:radial-gradient(70% 70% at 50% 50%,transparent 40%,rgba(25,30,40,.55))}
 .wg-widget{position:relative;z-index:1;max-width:76%;max-height:72%;width:auto;height:auto;
   object-fit:contain;filter:drop-shadow(0 10px 24px rgba(0,0,0,.45));
   transition:opacity var(--d-2) var(--e-state),transform var(--d-3) var(--e-enter)}
@@ -691,3 +691,21 @@ body.is-booting{overflow:hidden}
   .wg-widget,.wg-bg{transition:none}
   .wg-shot.is-swap .wg-widget{transform:none}
 }
+
+/* Group related copy on quiet, opaque surfaces; no per-paragraph boxes. */
+.sect-hd,.tcard,.faq,.rc-log,.wg-cap {background:var(--tu-reading-surface);border:1px solid transparent;border-radius:12px;box-shadow:var(--tu-reading-shadow);padding:16px;box-sizing:border-box}
+.mcard,.cta {background:var(--tu-reading-surface);border-color:transparent;border-radius:12px;box-shadow:var(--tu-reading-shadow)}
+.fcard p,.mcard p,.rc-row p,.qa-a p,.wg-desc,.wg-lede,.sect-hd .lead {color:var(--ink-primary);line-height:1.6}
+
+/* Continuous darker workspace from Features onward. */
+.sect-fig{display:none!important}
+#features,#features ~ .sect,body:has(#features) .ftr{background:var(--bg-workspace)}
+body:has(#features){background:var(--bg-workspace)}
+#features ~ .sect .sect-hd,#features .sect-hd{background:var(--bg-app)}
+
+/* Race Control demo: keep footer controls inside the window. */
+.rcd-body{min-width:0}
+.rcd-bar{min-width:0;max-width:100%;flex-wrap:wrap;gap:4px}
+.rcd-bar-r{min-width:0;max-width:100%;flex-wrap:wrap;justify-content:flex-end;gap:4px}
+.rcd-bar .rcd-btn{max-width:100%;box-sizing:border-box;padding:4px 5px;gap:4px;white-space:normal;overflow-wrap:anywhere}
+.rcd-bar .rcd-btn svg{flex-shrink:0}

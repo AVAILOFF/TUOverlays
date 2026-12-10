@@ -162,8 +162,8 @@ body.is-ready .cine-slogan .cine-l2{animation:cineWipe 1800ms var(--e-enter) 145
    title card has played — it is the one thing on this screen to act on */
 body.is-ready .cine-slogan .cine-slogan-foot{animation:cineRise 900ms var(--e-enter) 2100ms both}
 @keyframes cineWipe{
-  from{opacity:0;clip-path:inset(0 100% 0 0)}
-  to  {opacity:1;clip-path:inset(0 0% 0 0)}
+  from{opacity:0;clip-path:inset(-32px 100% -32px -32px)}
+  to  {opacity:1;clip-path:inset(-32px -32px -32px -32px)}
 }
 
 /* ============================================================
@@ -393,3 +393,93 @@ body.is-ready .cine-slogan .cine-slogan-foot{animation:cineRise 900ms var(--e-en
 @media (prefers-reduced-motion: reduce){
   .cine-trackline use.t-hot,.cine-scrollhint svg{animation:none}
 }
+
+/* App-style fog replaces only the grid and track artwork. */
+.tu-smoke{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;background:#191C27}
+
+/* Dark backing for the existing animated copy, without changing its layout box. */
+.cine-copy {position:relative;isolation:isolate}
+.cine-copy::before {content:"";position:absolute;inset:-12px;z-index:-1;pointer-events:none;background:var(--bg-card);border-radius:12px;box-shadow:var(--tu-reading-shadow)}
+.cine-copy .lead {color:var(--ink-primary);line-height:1.55}
+.cine-plate {background:var(--bg-elevated)}
+@media(max-width:620px){.cine-copy::before{inset:-6px}}
+
+/* One shared product surface, independent of animated child transforms. */
+.cine-copy::before{content:none}
+.cine-body{background:var(--tu-reading-surface);border-radius:12px;box-shadow:var(--tu-reading-shadow);padding:clamp(12px,1.4vw,24px);box-sizing:border-box}
+.cine-wordmark{font-stretch:normal;font-weight:700;font-size:clamp(1.6rem,3.2vw,3.6rem);line-height:1;overflow-wrap:anywhere}
+.hero-lang,.hero-quicknav{background:var(--bg-app);border:1px solid var(--border-default);box-shadow:var(--tu-reading-shadow)}
+@media(max-width:1040px){.cine-wordmark{font-size:clamp(1.4rem,3.2vw,2.4rem)}.cine-body{padding:12px}}
+@media(max-width:620px){.cine-body{padding:8px}}
+
+/* Full-resolution photographic garage; only fog is rasterized at low resolution. */
+.cine-bg{background-color:#202531;background-image:linear-gradient(to bottom,rgba(17,19,27,.30),rgba(17,19,27,.12) 65%,rgba(25,28,39,.65)),url('/images/hero-gt3-garage.webp');background-size:cover;background-position:center 65%;background-repeat:no-repeat}
+.cine-bg .tu-smoke{background:transparent;image-rendering:auto}
+
+/* P1 reveal: contrast scrim above photo and fog, below interface. */
+.cine-bg{background-position:center center;background-image:linear-gradient(to bottom,rgba(17,19,27,.56),rgba(17,19,27,.48) 65%,rgba(25,28,39,.82)),url("/images/hero-gt3-garage.webp")}
+.cine-bg::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(10,12,18,.38),rgba(10,12,18,.16) 75%)}
+.cine-slogan h1,.cine-slogan .lead{text-shadow:0 2px 12px rgba(0,0,0,.8)}
+
+/* Hero sponsor clearance: relative offset preserves the CTA layout slot. */
+.cine.is-live .cine-slogan h1{position:relative;top:calc(-1 * clamp(16px, calc(.065 * var(--vph)), 48px));overflow:visible}
+@media(max-width:820px){.cine.is-live .cine-slogan h1{top:calc(-1 * clamp(8px, calc(.035 * var(--vph)), 22px))}}
+@media(max-height:500px){.cine.is-live .cine-slogan h1{top:-8px}}
+
+/* Cinematic title card: independent top and bottom zones. */
+.cine.is-live .cine-slogan{display:block;padding:0;}
+.cine.is-live .cine-slogan .cine-brand{display:block;position:absolute;top:clamp(64px,9vh,100px);left:0;right:0;width:auto;margin:0;text-align:center;color:#B5BDCB;font:500 clamp(10px,1vw,14px)/1.3 Rubik,sans-serif;letter-spacing:.24em;}
+.cine.is-live .cine-slogan h1{position:absolute;top:clamp(92px,14vh,155px);left:4%;right:4%;max-width:none;margin:0;display:block;font-family:Inter,sans-serif;font-size:clamp(28px,5.6vw,92px);font-weight:700;letter-spacing:-.5px;line-height:1.12;overflow:visible;color:#F1F3F7;}
+.cine-slogan .cine-l1,.cine-slogan .cine-l2{display:inline;will-change:auto;}
+.cine-slogan .cine-l1{color:#F1F3F7;}.cine-slogan .cine-l2{color:#EC0868;}
+.cine.is-live .cine-slogan-foot{position:absolute;bottom:clamp(20px,4vh,48px);left:4%;right:4%;gap:12px;}
+.cine-tagline{margin:0;color:#F1F3F7;font:400 clamp(14px,1.3vw,20px)/1.4 Rubik,sans-serif;text-shadow:0 2px 8px #000;}
+.cine-slogan .cine-cta{flex-direction:column;gap:6px;}
+@keyframes tuTitleReveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes tuSceneReveal{from{opacity:.15}to{opacity:1}}
+body.is-ready .cine.is-live .cine-bg::before{content:'';position:absolute;inset:0;background:#10121a;z-index:2;pointer-events:none;animation:tuSceneCover 1s ease-out both;}
+@keyframes tuSceneCover{from{opacity:1}to{opacity:0}}
+body.is-ready .cine.is-live .cine-brand{animation:tuTitleReveal .5s ease-out 1s both;}
+body.is-ready .cine.is-live .cine-l1,body.is-ready .cine.is-live .cine-l2{display:inline-block;animation:tuTitleReveal .5s ease-out 1.5s both;}
+body.is-ready .cine.is-live .cine-slogan-foot{animation:tuTitleReveal .5s ease-out 2s both;}
+@media(max-width:620px){.cine.is-live .cine-slogan h1{top:112px;font-size:clamp(25px,7vw,42px)}.cine.is-live .cine-slogan .cine-brand{top:84px}.cine.is-live .cine-slogan-foot{bottom:24px}}
+@media(max-height:500px) and (min-width:621px){.cine.is-live .cine-slogan .cine-brand{top:48px}.cine.is-live .cine-slogan h1{top:66px;font-size:clamp(24px,4vw,48px)}.cine.is-live .cine-slogan-foot{bottom:8px;gap:4px}.cine-slogan .cine-cta{flex-direction:row}}
+@media(prefers-reduced-motion:reduce){body.is-ready .cine.is-live .cine-bg::before{display:none}body.is-ready .cine.is-live .cine-brand,body.is-ready .cine.is-live .cine-l1,body.is-ready .cine.is-live .cine-l2,body.is-ready .cine.is-live .cine-slogan-foot{animation:none;opacity:1;transform:none}}
+
+/* Restore original product lockup in the cinematic top zone. */
+.cine.is-live .cine-slogan .cine-brand{display:flex;align-items:center;justify-content:center;gap:12px;width:max-content;margin:0 auto;font-family:var(--f-display);font-size:20px;font-weight:700;line-height:1;letter-spacing:.02em;color:var(--brand);text-transform:uppercase}
+.cine.is-live .cine-slogan .cine-brand img{height:28px;width:auto}
+@media(max-width:620px){.cine.is-live .cine-slogan .cine-brand{font-size:16px;gap:8px}.cine.is-live .cine-slogan .cine-brand img{height:22px}}
+
+/* Keep the hood sponsor in the open space between headline and actions. */
+.cine.is-live .cine-slogan h1{top:calc(clamp(92px,14vh,155px) + clamp(4px,calc(.018 * var(--vph)),14px));}
+.cine.is-live .cine-slogan-foot{bottom:clamp(8px,calc(.018 * var(--vph)),20px);gap:0;}
+@media(max-width:620px){.cine.is-live .cine-slogan h1{top:116px}.cine.is-live .cine-slogan-foot{bottom:12px}}
+@media(max-height:500px) and (min-width:621px){.cine.is-live .cine-slogan h1{top:66px}.cine.is-live .cine-slogan-foot{bottom:6px}}
+
+/* Raise both hero actions above the hood sponsor; use actual layout viewport. */
+.cine.is-live .cine-slogan-foot{bottom:clamp(48px,calc(.12 * var(--vph)),96px);}
+@media(max-width:620px){.cine.is-live .cine-slogan-foot{bottom:clamp(32px,calc(.09 * var(--vph)),64px);}}
+@media(max-height:500px) and (min-width:621px){.cine.is-live .cine-slogan-foot{bottom:clamp(24px,calc(.10 * var(--vph)),48px);}}
+
+/* Hero: centred top lockup and two explicit headline rows. */
+.cine.is-live .cine-slogan .cine-brand{top:22px;min-height:32px}
+.cine.is-live .cine-slogan h1{display:flex;flex-direction:column;align-items:center;gap:.06em;top:clamp(72px,calc(.16 * var(--vph)),120px);font-size:clamp(28px,min(5.6vw,calc(.13 * var(--vph))),92px)}
+.cine-slogan h1 .cine-l1,.cine-slogan h1 .cine-l2{display:block}
+body.is-ready .cine.is-live .cine-slogan h1 .cine-l1,body.is-ready .cine.is-live .cine-slogan h1 .cine-l2{display:block}
+@media(max-width:640px){.cine.is-live .cine-slogan .cine-brand{top:14px;min-height:30px}.cine.is-live .cine-slogan h1{top:clamp(76px,calc(.17 * var(--vph)),116px);font-size:clamp(25px,7vw,42px)}}
+@media(max-width:360px){.cine.is-live .cine-slogan .cine-brand{font-size:13px;gap:5px}}
+@media(max-height:500px) and (min-width:641px){.cine.is-live .cine-slogan h1{top:62px;font-size:clamp(24px,calc(.13 * var(--vph)),48px)}}
+
+/* Place actions directly after the two-line title, above the hood sponsor. */
+.cine.is-live .cine-slogan{--hero-title-top:clamp(72px,calc(.16 * var(--vph)),120px);--hero-title-size:clamp(28px,min(5.6vw,calc(.13 * var(--vph))),92px)}
+.cine.is-live .cine-slogan h1{top:var(--hero-title-top);font-size:var(--hero-title-size)}
+.cine.is-live .cine-slogan-foot{top:calc(var(--hero-title-top) + 2.30 * var(--hero-title-size) + clamp(8px,1.5vh,16px));bottom:auto}
+@media(max-width:640px){.cine.is-live .cine-slogan{--hero-title-top:clamp(76px,calc(.17 * var(--vph)),116px);--hero-title-size:clamp(25px,7vw,42px)}}
+@media(max-height:500px) and (min-width:641px){.cine.is-live .cine-slogan{--hero-title-top:62px;--hero-title-size:clamp(24px,calc(.13 * var(--vph)),48px)}}
+
+/* Inline hero actions, with additional clearance below the headline. */
+.cine.is-live .cine-slogan .cine-cta{flex-direction:row;align-items:center;justify-content:center;gap:clamp(12px,2vw,28px);flex-wrap:nowrap}
+.cine.is-live .cine-slogan-foot{top:calc(var(--hero-title-top) + 2.30 * var(--hero-title-size) + clamp(20px,3.8vh,40px));bottom:auto}
+@media(max-height:500px){.cine.is-live .cine-slogan-foot{top:calc(var(--hero-title-top) + 2.30 * var(--hero-title-size) + 12px)}}
+@media(max-width:640px){.cine.is-live .cine-slogan .cine-cta{gap:12px}.cine.is-live .cine-slogan-foot{top:calc(var(--hero-title-top) + 2.30 * var(--hero-title-size) + 20px)}}

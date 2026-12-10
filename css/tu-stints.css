@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Rubik:wght@600;700&display=swap");
 /*
   Public stint table — Instrument Deck, archetype F (ledger) with a D-style
   metric rail above it.
@@ -14,25 +15,25 @@
 
 .st-root {
   /* dark — the house theme */
-  --bg: #02102c;
-  --well: #010b1f;
-  --elev-1: #061a3c;
-  --elev-2: #0a2450;
+  --bg: #191C27;
+  --well: #11131B;
+  --elev-1: #191C27;
+  --elev-2: #252A36;
   --line: rgba(124, 162, 224, .12);
   --line-2: rgba(124, 162, 224, .22);
   --line-3: rgba(124, 162, 224, .38);
-  --tx: #e4ecfb;
-  --tx-2: #9fb2d4;
-  --tx-3: #7186ad;
-  --tx-4: #5f76a0;
-  --accent: #ff0066;
+  --tx: #F1F3F7;
+  --tx-2: #F1F3F7;
+  --tx-3: #B5BDCB;
+  --tx-4: #A0AABB;
+  --accent: #EC0868;
   --data: #3fd8e0;
   --good: #35e08d;
   --warn: #ffb02e;
-  --custom-bg: #02102c;
+  --custom-bg: #191C27;
   --custom-tx: #e4ecfb;
 
-  --f-display: 'Bahnschrift', 'DIN Alternate', 'DIN Condensed', 'Avenir Next Condensed', 'Segoe UI Variable Display', 'Franklin Gothic Medium', system-ui, sans-serif;
+  --f-display:"Rubik",system-ui,sans-serif;
   --f-text: 'Segoe UI Variable Text', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif;
   --f-mono: 'Cascadia Mono', 'Cascadia Code', 'SFMono-Regular', 'SF Mono', 'JetBrains Mono', Consolas, 'Liberation Mono', monospace;
 
@@ -447,3 +448,5 @@
   .st-table tbody tr { transition: none; }
   .st-tile .v.is-soon { animation: none; }
 }
+
+h1,h2,h3,h4,h5,h6{font-family:"Rubik",system-ui,sans-serif;font-stretch:normal}

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Поддержать проект — TU Overlays</title>
 <meta name="description" content="Способы поддержать разработку TU Overlays: DALink со всеми вариантами сразу, Boosty и DonationAlerts для России, TON-кошелёк для остального мира. Без регистрации и с минимальной комиссией.">
-<meta name="theme-color" content="#041128">
+<meta name="theme-color" content="#202531">
 <script src="/scripts/analytics.js" defer></script>
 <script src="scripts/supporters.js"></script>
 <link rel="canonical" href="https://tuoverlays.xyz/support">
@@ -178,9 +178,46 @@ a.sup-chip:hover{border-color:var(--brand-hi);color:var(--tx);background:rgba(25
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important}
 }
+
+/* Application design system — support page only */
+body.support-page {background:var(--wave-base);color:var(--ink-primary);font-family:Rubik,system-ui,sans-serif;font-weight:400}
+.support-page .hdr {background:var(--bg-app);border-color:var(--border-default)}
+.support-page .hdr-back,.support-page .lang-switch a {font-family:Rubik,system-ui,sans-serif;letter-spacing:0;text-transform:none;font-weight:500;color:var(--ink-secondary)}
+.support-page .lang-switch {background:var(--bg-workspace);border-radius:8px;border-color:var(--border-default)}
+.support-page .lang-switch a.on,.support-page .hdr-back:hover {background:var(--bg-active);color:var(--ink-primary);border-radius:6px}
+.support-page .glow {display:none}
+.support-page .stage-in {max-width:var(--maxw);padding:clamp(20px,4vw,40px);background:var(--tu-reading-surface);border-radius:12px;box-shadow:var(--tu-reading-shadow)}
+.support-page h1 {font-size:clamp(32px,5vw,56px);line-height:1.12}
+.support-page .sec-hd h2 {font-size:clamp(26px,3.5vw,36px)}
+.support-page .lead,.support-page p.desc,.support-page .ticks li,.support-page .note p,.support-page .faq .ans {color:var(--ink-primary);font-size:16px;line-height:1.6}
+.support-page .eyebrow {color:var(--ink-secondary);font-family:Rubik,system-ui,sans-serif;letter-spacing:.04em}
+.support-page .panel,.support-page .faq details {background:var(--tu-reading-surface);border:1px solid transparent;border-radius:12px;box-shadow:var(--tu-reading-shadow)}
+.support-page .brk::before,.support-page .brk::after {display:none}
+.support-page .panel:hover {border-color:transparent}
+.support-page .ic,.support-page .hub .ic,.support-page .spcard-hi .ic {background:var(--bg-elevated);color:var(--ink-primary);border:1px solid transparent;border-radius:8px}
+.support-page .fact,.support-page .hd .tag,.support-page .sup-chip,.support-page .sup-chip .sup-tag {background:var(--bg-elevated);color:var(--ink-secondary);border:1px solid transparent;border-radius:6px;letter-spacing:0;font-family:Rubik,system-ui,sans-serif}
+.support-page .meta dt,.support-page .qr-cap,.support-page .qr-cap b,.support-page .disc {color:var(--ink-secondary);letter-spacing:.02em}
+.support-page .meta dd,.support-page .addr-txt {color:var(--ink-primary)}
+.support-page .addr-box {background:var(--bg-app);border-color:var(--border-default);border-radius:8px}
+.support-page .btn,.support-page .copy-btn {font-family:Rubik,system-ui,sans-serif;font-weight:500;font-size:14px;letter-spacing:0;text-transform:none;min-height:40px;border-radius:6px;box-shadow:inset 0 1px 0 #ffffff20,0 3px 8px #00000018;white-space:normal;transition:background-color 320ms cubic-bezier(.16,1,.3,1),transform 240ms cubic-bezier(.16,1,.3,1)}
+.support-page .btn-primary {background:var(--accent);color:var(--accent-ink);border:1px solid transparent}
+.support-page .btn-primary:hover {background:color-mix(in srgb,var(--accent) 90%,white);color:var(--accent-ink)}
+.support-page .btn-ghost,.support-page .copy-btn {background:var(--bg-elevated);color:var(--ink-primary);border:1px solid transparent}
+.support-page .btn-ghost:hover,.support-page .copy-btn:hover,.support-page a.sup-chip:hover {background:var(--bg-active);color:var(--ink-primary);border-color:var(--border-default)}
+.support-page .copy-btn.copied {color:var(--good);border-color:var(--good)}
+.support-page .btn:active,.support-page .copy-btn:active {transform:translateY(1px) scale(.97)}
+.support-page .faq summary {font-family:Rubik,system-ui,sans-serif;font-stretch:normal;font-weight:500;color:var(--ink-primary)}
+.support-page .faq summary:hover {color:var(--ink-primary);background:var(--bg-active);border-radius:12px}
+.support-page .faq details[open] {border-color:var(--border-default)}
+.support-page .acc {color:var(--accent)}
+.support-page :is(a,button,summary):focus-visible {outline:2px solid var(--ink-primary);outline-offset:3px}
+.support-page .ftr {background:var(--bg-workspace)}
+@media(max-width:480px){.support-page .hdr-in{flex-wrap:wrap;gap:8px}.support-page .addr-box{flex-wrap:wrap}.support-page .addr-txt{min-width:0}.support-page .stage-in{width:calc(100% - 32px)}}
+
 </style>
+<link rel="stylesheet" href="/css/tu-design-system.css">
 </head>
-<body>
+<body class="support-page">
 
 <header class="hdr">
   <div class="wrap hdr-in">

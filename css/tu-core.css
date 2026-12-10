@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap");
 /* ============================================================================
    TU OVERLAYS — CORE DESIGN SYSTEM  ("Instrument Deck" DNA)
    ----------------------------------------------------------------------------
@@ -28,17 +29,17 @@
 
 :root{
   /* ---- surface: a four-step contrast ladder, no blur, no shadow ---------- */
-  --bg:        #041128;   /* L0  canvas — ~85% of every viewport            */
-  --well:      #020b1c;   /* L-1 recessed well: media frames, insets        */
-  --elev-1:    #0a1b37;   /* L1  card / panel                               */
-  --elev-2:    #0f254a;   /* L2  hover, active row, ghost numeral           */
-  --elev-3:    #142e5b;   /* L3  modal, popover                             */
-  --scrim:     rgba(2,7,18,.88);
+  --bg:        #191C27;   /* L0  canvas — ~85% of every viewport            */
+  --well:      #11131B;   /* L-1 recessed well: media frames, insets        */
+  --elev-1:    #191C27;   /* L1  card / panel                               */
+  --elev-2:    #252A36;   /* L2  hover, active row, ghost numeral           */
+  --elev-3:    #2B303C;   /* L3  modal, popover                             */
+  --scrim:     rgba(18,21,29,.88);
 
   /* aliases kept so pages not yet migrated keep resolving */
-  --bg-sub:    #020b1c;
-  --glass:     rgba(12,31,63,.58);
-  --glass-2:   rgba(9,25,52,.78);
+  --bg-sub:    #11131B;
+  --glass:     rgba(43,48,61,.58);
+  --glass-2:   rgba(34,40,52,.78);
 
   /* ---- hairlines: the only way an edge is ever drawn --------------------- */
   --line:      rgba(124,162,224,.12);
@@ -47,14 +48,14 @@
   --line-hot:  rgba(255,0,102,.55);
 
   /* ---- type colour — no pure white, everything carries the navy ---------- */
-  --tx:        #e4ecfb;
-  --tx-2:      #9fb2d4;
-  --tx-2d:     #8ea3c8;
-  --tx-3:      #8196bd;   /* 6.0:1 on canvas — secondary UI text          */
-  --tx-4:      #7086b0;   /* 5.0:1 on canvas, 4.6:1 on cards — micro labels */
+  --tx:        #F1F3F7;
+  --tx-2:      #F1F3F7;
+  --tx-2d:     #B5BDCB;
+  --tx-3:      #B5BDCB;   /* 6.0:1 on canvas — secondary UI text          */
+  --tx-4:      #A0AABB;   /* 5.0:1 on canvas, 4.6:1 on cards — micro labels */
 
   /* ---- brand: FIXED. Not a starting point, a constraint. ----------------- */
-  --brand:     #ff0066;
+  --brand:     #EC0868;
   --brand-lo:  #c8004f;
   --brand-hi:  #ff5f96;
   --brand-dim: rgba(255,0,102,.10);
@@ -64,14 +65,14 @@
   --data-dim:  rgba(108,215,227,.16);
   --good:      #63d99b;
   --warn:      #f2b95a;
-  --cls-1:#ff0066; --cls-2:#6cd7e3; --cls-3:#b6aaff; --cls-4:#f2b95a; --cls-5:#63d99b;
+  --cls-1:#EC0868; --cls-2:#6cd7e3; --cls-3:#b6aaff; --cls-4:#f2b95a; --cls-5:#63d99b;
   /* widget families — one hue per family, all >=5:1 on --bg. Magenta stays out:
      it is the action colour. A family colour is always paired with its text label. */
   --k-race:#b6aaff; --k-safety:#f2b95a; --k-strategy:#63d99b; --k-car:#6cd7e3;
   --k-track:#f69370; --k-weather:#85bcf5; --k-stream:#bfd869;
 
   /* ---- families: Windows-first technical stack, deliberately not Inter --- */
-  --f-display:'Bahnschrift','DIN Alternate','DIN Condensed','Avenir Next Condensed','Segoe UI Variable Display','Franklin Gothic Medium',system-ui,sans-serif;
+  --f-display:"Rubik",system-ui,sans-serif;
   --f-text:'Segoe UI Variable Text','Segoe UI',-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Arial,sans-serif;
   --f-mono:'Cascadia Mono','Cascadia Code','SFMono-Regular','SF Mono','JetBrains Mono',Consolas,'Liberation Mono',monospace;
   --f-body:var(--f-text);   /* alias: three rules referenced this name but it was never defined */
@@ -245,7 +246,7 @@ p{margin:0;text-wrap:pretty}
 
 /* primary = the sole chromatic action on the page */
 .btn-primary{background:var(--brand-lo);color:#fff;border:1px solid var(--brand-lo)}
-.btn-primary:hover{background:#e8005f;border-color:#e8005f}
+.btn-primary:hover{background:#EC0868;border-color:#EC0868}
 .btn-primary:active{background:var(--brand-lo);border-color:var(--brand-lo)}
 /* the arrow is the whole hover interaction: 4px, 200ms, mechanical */
 .btn-arrow{display:inline-flex;transition:transform var(--d-2) var(--e-state)}
@@ -333,7 +334,7 @@ p{margin:0;text-wrap:pretty}
   transition:background var(--d-2) var(--e-state),border-color var(--d-2) var(--e-state);
 }
 .hdr.stuck{
-  background:rgba(4,15,35,.72);
+  background:rgba(34,40,52,.72);
   border-bottom-color:var(--line);
   backdrop-filter:blur(20px) saturate(1.35);
   -webkit-backdrop-filter:blur(20px) saturate(1.35);
@@ -385,7 +386,7 @@ p{margin:0;text-wrap:pretty}
 .burger[aria-expanded="true"] span::before{transform:translateY(3.75px) rotate(45deg)}
 .burger[aria-expanded="true"] span::after{transform:translateY(-3.75px) rotate(-45deg)}
 
-.mnav{display:none;border-top:1px solid var(--line);background:rgba(4,15,35,.94);
+.mnav{display:none;border-top:1px solid var(--line);background:rgba(34,40,52,.94);
   backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
 .mnav.open{display:block}
 .mnav ul{list-style:none;margin:0;padding:var(--s2) var(--pad) var(--s4)}
@@ -552,7 +553,7 @@ p{margin:0;text-wrap:pretty}
 /* a step brighter than --brand-lo, still short of --brand so white text keeps
    AA (≈4.6:1); full --brand is the hover */
 .obtn-primary{--ob:#e4005b;background:var(--ob);color:#fff;border:1px solid var(--ob)}
-.obtn-primary:hover{background:#e8005f;border-color:#e8005f}
+.obtn-primary:hover{background:#EC0868;border-color:#EC0868}
 .obtn-primary:active{background:var(--brand-lo);border-color:var(--brand-lo)}
 .obtn-ghost{background:transparent;color:var(--tx);border:1px solid var(--line-2)}
 .obtn-ghost:hover{background:var(--elev-1);border-color:var(--line-3)}
@@ -560,3 +561,22 @@ p{margin:0;text-wrap:pretty}
 .obtn-lg{height:40px;padding:0 20px;border-radius:8px}
 /* the download page holds its buttons until the GitHub release resolves */
 .obtn.is-loading{opacity:.55;pointer-events:none}
+
+/* TU application surfaces — targeted readability pass */
+:root {
+ --bg-app:#11131B; --bg-workspace:#191C27; --bg-card:#191C27;
+ --bg-elevated:#252A36; --bg-card-hover:#2B303C; --bg-active:#2B303C;
+ --border-default:#343A47; --ink-primary:#F1F3F7; --ink-secondary:#B5BDCB; --ink-muted:#A0AABB;
+ --accent:#EC0868; --accent-ink:#08090D; --wave-base:#202531;
+ --well:var(--bg-app); --elev-1:var(--bg-card); --elev-2:var(--bg-elevated); --elev-3:var(--bg-active);
+ --tx:var(--ink-primary); --tx-2:var(--ink-primary); --tx-2d:var(--ink-secondary); --tx-3:var(--ink-secondary); --tx-4:var(--ink-muted);
+ --tu-reading-surface:linear-gradient(155deg,color-mix(in srgb,var(--bg-card) 94%,var(--ink-primary)),var(--bg-card) 65%);
+ --tu-reading-shadow:inset 0 1px 0 color-mix(in srgb,var(--ink-primary) 8%,transparent),0 6px 20px #00000014;
+}
+.panel {background:var(--tu-reading-surface);border-color:transparent;border-radius:12px;box-shadow:var(--tu-reading-shadow)}
+.brk:hover::before,.brk:hover::after {border-color:var(--border-default)}
+
+/* Rubik headings */
+h1,h2,h3,h4,h5,h6 {font-family:var(--f-display);font-stretch:normal;letter-spacing:-.02em}
+h1 {font-weight:700}
+h2,h3,h4,h5,h6 {font-weight:600}

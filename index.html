@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TU Overlays — телеметрические оверлеи для iRacing</title>
 <meta name="description" content="TU Overlays — глубокая кастомизация оверлеев iRacing: 38 виджетов, каждый настраивается под себя, и Race Control — живой журнал инцидентов сессии.">
-<meta name="theme-color" content="#041128">
+<meta name="theme-color" content="#222834">
 <script src="/scripts/analytics.js" defer></script>
 
 <meta property="og:type" content="website">
@@ -42,12 +42,12 @@
    (loaded right after) override every rule here on tie. This keeps a failed
    or delayed CSS load looking like a dark loading screen rather than a white
    page with a black blob where the track outline is. */
-:root{--bg:#041128}
-html{background:#041128}
-body{margin:0;background:#041128;color:#e4ecfb;
+:root{--bg:#191C27}
+html{background:#191C27}
+body{margin:0;background:#191C27;color:#F1F3F7;
   font-family:'Segoe UI Variable Text','Segoe UI',system-ui,-apple-system,Arial,sans-serif}
 body.is-booting{overflow:hidden}
-.boot{position:fixed;inset:0;z-index:200;background:#041128;overflow:hidden}
+.boot{position:fixed;inset:0;z-index:200;background:#191C27;overflow:hidden}
 .boot.is-done{opacity:0;pointer-events:none;transition:opacity .42s}
 .boot-bg,.boot-vignette{position:absolute;inset:0;pointer-events:none}
 .boot-track{position:absolute;left:50%;top:6%;transform:translateX(-50%);
@@ -56,18 +56,18 @@ body.is-booting{overflow:hidden}
 .boot-center{position:relative;z-index:1;height:100%;display:flex;
   flex-direction:column;align-items:center;justify-content:center;gap:16px;
   text-align:center;padding:0 24px}
-.boot-wordmark{margin:0;font-weight:600;letter-spacing:-.03em;color:#e4ecfb;
+.boot-wordmark{margin:0;font-weight:600;letter-spacing:-.03em;color:#F1F3F7;
   font-size:clamp(2rem,3.4vw,3.2rem);
-  font-family:'Bahnschrift','DIN Alternate','Segoe UI',system-ui,sans-serif}
-.boot-wordmark .boot-acc{color:#ff0066}
+  font-family:'Rubik',system-ui,sans-serif}
+.boot-wordmark .boot-acc{color:#EC0868}
 .hero-lang,.hero-quicknav{position:fixed;top:22px;z-index:201;margin:0;display:flex;
   gap:14px;align-items:center;padding:9px 16px;border-radius:999px;
-  background:rgba(4,15,35,.55);
+  background:rgba(34,40,52,.55);
   font:10px/1 'Cascadia Mono',Consolas,monospace;letter-spacing:.08em;
   text-transform:uppercase}
 .hero-lang{right:22px}.hero-quicknav{left:22px}
-.hero-lang a,.hero-quicknav a{color:#8196bd;text-decoration:none}
-.hero-lang a.on{color:#e4ecfb}
+.hero-lang a,.hero-quicknav a{color:#B5BDCB;text-decoration:none}
+.hero-lang a.on{color:#F1F3F7}
 </style>
 
 <link rel="stylesheet" href="/css/tu-core.css">
@@ -119,6 +119,7 @@ body.is-booting{overflow:hidden}
 </script>
 
 <script data-goatcounter="https://tuoverlays.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="/css/tu-design-system.css">
 </head>
 <body>
 <noscript><style>.boot{display:none}</style></noscript>
@@ -132,12 +133,8 @@ body.is-booting{overflow:hidden}
 <!-- ══════════════════════════ BOOT LOADER ══════════════════════════ -->
 <div class="boot" id="boot" role="presentation" aria-hidden="true">
   <div class="boot-bg" aria-hidden="true">
-    <div class="boot-grid"></div>
+    <canvas class="tu-smoke" aria-hidden="true"></canvas>
     <div class="boot-wash"></div>
-    <svg class="boot-track" viewBox="0 0 1200 900" fill="none" aria-hidden="true">
-      <use href="#nordschleife"/>
-      <use class="t-hot" href="#nordschleife"/>
-    </svg>
   </div>
   <div class="boot-vignette" aria-hidden="true"></div>
 
@@ -227,7 +224,7 @@ body.is-booting{overflow:hidden}
     <nav class="nav" aria-label="Основная навигация">
       <a href="#features">Возможности</a>
       <a href="#race-control">Race Control</a>
-      <a href="#why">Почему мы</a>
+
       <a href="#gallery">Галерея</a>
       <a href="#reviews">Кому нужно</a>
       <a href="#faq">FAQ</a>
@@ -254,7 +251,7 @@ body.is-booting{overflow:hidden}
     <ul>
       <li><a href="#features">Возможности</a></li>
       <li><a href="#race-control">Race Control</a></li>
-      <li><a href="#why">Почему мы</a></li>
+
       <li><a href="#gallery">Галерея</a></li>
       <li><a href="#reviews">Кому нужно</a></li>
       <li><a href="#faq">FAQ</a></li>
@@ -283,21 +280,14 @@ body.is-booting{overflow:hidden}
   <div class="cine-stage">
 
     <div class="cine-bg" aria-hidden="true">
-      <div class="cine-grid"></div>
+      <canvas class="tu-smoke" aria-hidden="true"></canvas>
       <div class="cine-wash"></div>
-      <svg class="cine-trackline" viewBox="0 0 1200 900" fill="none" aria-hidden="true">
-        <use href="#nordschleife"/>
-        <use class="t-hot" href="#nordschleife"/>
-      </svg>
     </div>
 
     <!-- ACT 0 ─ the slogan -->
     <div class="cine-slogan">
       <p class="cine-brand"><img src="img/logo.png" alt="" aria-hidden="true" width="26" height="28" decoding="async"><span><b>TU</b> Overlays</span></p>
-      <h1>
-        <span class="cine-l1">Гонку выигрывают на данных,</span>
-        <span class="cine-l2">а не на догадках.</span>
-      </h1>
+      <h1><span class="cine-l1">Твой оверлей</span> <span class="cine-l2">Твой стиль</span></h1>
       <div class="cine-slogan-foot">
         <div class="cine-cta">
           <a class="obtn obtn-primary obtn-lg" href="download.html">
@@ -348,7 +338,7 @@ body.is-booting{overflow:hidden}
   <div class="wrap">
     <div class="rule sect-rule" data-reveal data-tt-hd></div>
     <div class="sect-hd">
-      <span class="sect-fig" aria-hidden="true" data-tt-hd>01</span>
+      
       <span class="eyebrow" data-reveal data-tt-hd>Возможности</span>
       <h2 data-reveal data-tt-hd style="--d:120ms">Тридцать восемь виджетов.<br>Каждый — отдельное глубоко кастомизируемое окно.</h2>
       <p class="lead" data-reveal data-tt-hd style="--d:180ms">Включайте только то, что нужно в текущей сессии. Настраивайте виджеты под себя.</p>
@@ -407,7 +397,7 @@ body.is-booting{overflow:hidden}
     <div class="rc">
       <div class="rc-rail">
         <div class="sect-hd">
-          <span class="sect-fig" aria-hidden="true">02</span>
+          
           <span class="eyebrow" data-reveal>Race Control</span>
           <h2 data-reveal style="--d:60ms">Race Control — свой стюард прямо в оверлее.</h2>
           <p class="lead" data-reveal style="--d:120ms">Пока другие ищут инциденты, вы их видите сразу. Race Control сам ловит инциденты в реальном времени — вам остаётся щёлкнуть по строке и увидеть повтор.</p>
@@ -525,47 +515,12 @@ body.is-booting{overflow:hidden}
   </div>
 </section>
 
-<!-- ═══════════════ WHY — archetype D: metric cards ═══════════════ -->
-<section class="sect" id="why">
-  <div class="wrap">
-    <div class="rule sect-rule" data-reveal></div>
-    <div class="sect-hd">
-      <span class="sect-fig" aria-hidden="true">03</span>
-      <span class="eyebrow" data-reveal>Почему TU Overlays</span>
-      <h2 data-reveal style="--d:60ms">Производительность в цифрах</h2>
-      <p class="lead" data-reveal style="--d:120ms">Замеры на референсной конфигурации: Ryzen 9 9800X3D, RTX 5070TI, 1440p, 30-60 машин на трассе.</p>
-    </div>
-
-    <div class="mcards" data-reveal-group>
-
-      <div class="mcard" data-reveal>
-        <span class="mk">Нагрузка CPU</span>
-        <div class="mv"><span><span class="sign tilde">~</span>1.8</span><small>%</small></div>
-        <p>Одно ядро, полное стартовое поле.</p>
-      </div>
-
-      <div class="mcard" data-reveal>
-        <span class="mk">Влияние на FPS</span>
-        <div class="mv"><span><span class="sign">−</span>3.4</span><small>FPS</small></div>
-        <p>Медиана по 60 сессиям, отдельный слой.</p>
-      </div>
-
-      <div class="mcard" data-reveal>
-        <span class="mk">Совместимость с OBS</span>
-        <div class="mv is-text">Game <i>+</i> Window</div>
-        <p>Каждый виджет захватывается отдельно.</p>
-      </div>
-
-    </div>
-  </div>
-</section>
-
 <!-- ═══════════════ GALLERY — archetype E: plate pair ═══════════════ -->
 <section class="sect" id="gallery">
   <div class="wrap">
     <div class="rule sect-rule" data-reveal></div>
     <div class="sect-hd">
-      <span class="sect-fig" aria-hidden="true">04</span>
+      
       <span class="eyebrow" data-reveal>Галерея</span>
       <h2 data-reveal style="--d:60ms">Как это выглядит в заезде</h2>
       <p class="lead" data-reveal style="--d:120ms">Нажмите на карточку, чтобы рассмотреть интерфейс крупно.</p>
@@ -603,7 +558,7 @@ body.is-booting{overflow:hidden}
   <div class="wrap">
     <div class="rule sect-rule" data-reveal></div>
     <div class="sect-hd">
-      <span class="sect-fig" aria-hidden="true">05</span>
+      
       <span class="eyebrow" data-reveal>Кому это нужно</span>
       <h2 data-reveal style="--d:60ms">Кому пригодятся оверлеи</h2>
     </div>
@@ -633,7 +588,7 @@ body.is-booting{overflow:hidden}
   <div class="wrap">
     <div class="rule sect-rule" data-reveal></div>
     <div class="sect-hd">
-      <span class="sect-fig" aria-hidden="true">06</span>
+      
       <span class="eyebrow" data-reveal>FAQ</span>
       <h2 data-reveal style="--d:60ms">Короткие ответы на главные вопросы</h2>
     </div>
@@ -916,5 +871,6 @@ window.TU_L = {
 </script>
 <script src="/js/tu-home.js" defer></script>
 <script src="/js/tu-cine.js" defer></script>
+<script src="/js/tu-smoke.js" defer></script>
 </body>
 </html>

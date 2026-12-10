@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Rubik:wght@600;700&display=swap");
 /*
   The stint panel — a tool surface, not a marketing one.
 
@@ -8,18 +9,18 @@
 */
 
 :root {
-  --bg: #041128;
-  --well: #020b1c;
-  --elev-1: #0a1b37;
-  --elev-2: #0f254a;
+  --bg: #191C27;
+  --well: #11131B;
+  --elev-1: #191C27;
+  --elev-2: #252A36;
   --line: rgba(124, 162, 224, .12);
   --line-2: rgba(124, 162, 224, .22);
   --line-3: rgba(124, 162, 224, .38);
-  --tx: #e4ecfb;
-  --tx-2: #9fb2d4;
-  --tx-3: #8196bd;
-  --tx-4: #7086b0;
-  --brand: #ff0066;
+  --tx: #F1F3F7;
+  --tx-2: #F1F3F7;
+  --tx-3: #B5BDCB;
+  --tx-4: #A0AABB;
+  --brand: #EC0868;
   --brand-lo: #c8004f;
   --brand-hi: #ff5f96;
   --data: #6cd7e3;
@@ -27,7 +28,7 @@
   --warn: #f2b95a;
   --bad: #ff5577;
 
-  --f-display: 'Bahnschrift', 'DIN Alternate', 'DIN Condensed', 'Avenir Next Condensed', 'Segoe UI Variable Display', 'Franklin Gothic Medium', system-ui, sans-serif;
+  --f-display:"Rubik",system-ui,sans-serif;
   --f-text: 'Segoe UI Variable Text', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif;
   --f-mono: 'Cascadia Mono', 'Cascadia Code', 'SFMono-Regular', 'SF Mono', 'JetBrains Mono', Consolas, 'Liberation Mono', monospace;
 
@@ -346,3 +347,5 @@ textarea { min-height: 72px; resize: vertical; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+
+h1,h2,h3,h4,h5,h6{font-family:"Rubik",system-ui,sans-serif;font-stretch:normal}
