@@ -1,5 +1,6 @@
 {
   "cleanUrls": true,
+  "ignoreCommand": "git log -1 --format=%s | grep -Fxq 'stats: split Lite installer downloads from Setup'",
   "trailingSlash": false,
   "buildCommand": "node scripts/build.mjs",
   "outputDirectory": ".",

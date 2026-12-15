@@ -112,7 +112,11 @@ await writeFile(
 
 // date → tag → сумма по всем файлам релиза
 const totals = new Map();
+// На сайте Lite называется TU Overlays (Standard). Старые Setup относятся к Pro.
+const isLite = name => /^TU-Overlays-Installer-\d.*\.exe$/i.test(name);
+const liteTotals = new Map();
 for (const r of rows) {
+  if (isLite(r.asset)) liteTotals.set(r.date, (liteTotals.get(r.date) || 0) + r.downloads);
   if (!totals.has(r.date)) totals.set(r.date, new Map());
   const byTag = totals.get(r.date);
   byTag.set(r.tag, (byTag.get(r.tag) || 0) + r.downloads);
@@ -137,7 +141,8 @@ const delta = (ref, now, before) => (ref ? signed(now - before) : '—');
 const dayRef = snapshotBefore(1);
 const weekRef = snapshotBefore(7);
 
-const sumAssets = (r, re) => r.assets.filter(a => re.test(a.name)).reduce((s, a) => s + a.download_count, 0);
+const sumLite = date => liteTotals.get(date) ?? 0;
+const sumAssets = (r, matches) => r.assets.filter(a => matches(a.name)).reduce((s, a) => s + a.download_count, 0);
 
 const byPublished = [...releases].sort((a, b) => (b.published_at || '').localeCompare(a.published_at || ''));
 
@@ -147,8 +152,9 @@ const releaseLines = byPublished.map(r => {
     r.tag_name,
     (r.published_at || '').slice(0, 10),
     total,
-    sumAssets(r, /\.exe$/i),
-    sumAssets(r, /\.zip$/i),
+    sumAssets(r, isLite),
+    sumAssets(r, name => /\.exe$/i.test(name) && !isLite(name)),
+    sumAssets(r, name => /\.zip$/i.test(name)),
     delta(dayRef, total, sumTag(dayRef, r.tag_name)),
     delta(weekRef, total, sumTag(weekRef, r.tag_name)),
   ];
@@ -157,7 +163,10 @@ const releaseLines = byPublished.map(r => {
 const grand = sumAll(today);
 
 const dailyLines = dates
-  .map((d, i) => [d, sumAll(d), i > 0 ? signed(sumAll(d) - sumAll(dates[i - 1])) : '—'])
+  .map((d, i) => {
+    const prev = dates[i - 1];
+    return [d, sumAll(d), delta(prev, sumAll(d), sumAll(prev)), sumLite(d), delta(prev, sumLite(d), sumLite(prev))];
+  })
   .slice(-30)
   .reverse();
 
@@ -170,16 +179,19 @@ const readme = `# Скачивания TU Overlays
 
 Всего скачиваний: **${grand}**${dayRef ? ` · за сутки: **${signed(grand - sumAll(dayRef))}**` : ''}${weekRef ? ` · за 7 дней: **${signed(grand - sumAll(weekRef))}**` : ''}
 
-Считаются только файлы, приложенные к релизу (Setup .exe и portable .zip). Архивы «Source code» GitHub не считает.
+**Lite (TU Overlays)** · всего **${sumLite(today)}** · за сутки **${delta(dayRef, sumLite(today), sumLite(dayRef))}** · за 7 дней **${delta(weekRef, sumLite(today), sumLite(weekRef))}**
+
+Lite входит в общий итог. Это установщик \`TU-Overlays-Installer-*.exe\`. В Setup и Portable входят Pro и версии до разделения.
+Считаются только файлы релизов. Архивы «Source code» GitHub не считает.
 Это число скачиваний, а не уникальных людей: повторные загрузки и обновления через приложение тоже входят.
 
 ## По версиям
 
-${table(['Версия', 'Опубликован', 'Всего', 'Setup', 'Portable', 'За сутки', 'За 7 дней'], releaseLines)}
+${table(['Версия', 'Опубликован', 'Всего', 'Lite', 'Setup', 'Portable', 'За сутки', 'За 7 дней'], releaseLines)}
 
 ## По дням (последние 30 снимков)
 
-${table(['Дата', 'Всего', 'За день'], dailyLines)}
+${table(['Дата', 'Всего', 'За день', 'Lite всего', 'Lite за день'], dailyLines)}
 
 Сырые данные: [downloads.csv](downloads.csv) — date, tag, asset, downloads.
 `;
